@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HRA Mantesari Inter College – Pitpur, Sitapur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:wght@300;400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b3e;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #faf6ed;
+    --rust: #8b2e0f;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --muted: #6b6b80;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .nav-emblem {
+    width: 42px; height: 42px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 1.1rem;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .nav-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: .12em;
+    color: var(--gold);
+    line-height: 1.1;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem; font-weight: 600;
+    letter-spacing: .06em;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(160deg, rgba(13,27,62,0.92) 0%, rgba(13,27,62,0.75) 55%, rgba(139,46,15,0.55) 100%),
+      url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1600&q=80') center/cover no-repeat;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 79px,
+      rgba(201,168,76,0.04) 80px
+    );
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: .25em;
+    font-size: .85rem;
+    padding: .35rem 1.4rem;
+    margin-bottom: 1.5rem;
+    animation: fadeDown .8s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 7vw, 5.2rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    max-width: 860px;
+    animation: fadeDown .9s .1s ease both;
+  }
+  .hero h1 span {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+  .hero-sub {
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+    color: rgba(255,255,255,0.78);
+    margin-top: 1.2rem;
+    letter-spacing: .04em;
+    animation: fadeDown .9s .2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeDown .9s .35s ease both;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: .12em;
+    font-size: 1rem;
+    padding: .85rem 2.2rem;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+    display: inline-block;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.55);
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: .12em;
+    font-size: 1rem;
+    padding: .85rem 2.2rem;
+    cursor: pointer; text-decoration: none;
+    transition: border-color .2s, color .2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    border-top: 1px solid rgba(201,168,76,0.3);
+    padding-top: 2rem;
+    animation: fadeUp .9s .5s ease both;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .hero-stat span:first-child {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--gold-light);
+  }
+  .hero-stat span:last-child {
+    font-size: .9rem;
+    letter-spacing: .1em;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+  }
+
+  /* ── MARQUEE ── */
+  .ticker-wrap {
+    background: var(--gold);
+    overflow: hidden;
+    padding: .65rem 0;
+  }
+  .ticker {
+    display: flex;
+    width: max-content;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker span {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: .12em;
+    font-size: .95rem;
+    color: var(--navy);
+    padding: 0 3rem;
+  }
+  .ticker span::before { content: '★  '; }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 6rem 2rem; }
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: .25em;
+    font-size: .8rem;
+    color: var(--gold);
+    display: flex; align-items: center; gap: .6rem;
+    margin-bottom: .6rem;
+  }
+  .section-label::after {
+    content: '';
+    display: block; width: 40px; height: 1.5px; background: var(--gold);
+  }
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img {
+    width: 100%; aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+  }
+  .about-accent {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 120px; height: 120px;
+    background: var(--navy);
+    z-index: -1;
+  }
+  .about-accent-gold {
+    position: absolute;
+    top: -16px; left: -16px;
+    width: 60px; height: 60px;
+    border: 3px solid var(--gold);
+  }
+  .about-text { padding: 1rem 0; }
+  .about-text p {
+    font-size: 1.12rem; line-height: 1.8;
+    color: #3a3a50; margin-top: 1.2rem;
+  }
+  .values-list {
+    margin-top: 1.8rem; list-style: none;
+    display: flex; flex-direction: column; gap: .6rem;
+  }
+  .values-list li {
+    display: flex; align-items: center; gap: .8rem;
+    font-size: 1rem; color: var(--text);
+  }
+  .values-list li::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--gold); flex-shrink: 0;
+    transform: rotate(45deg);
+  }
+
+  /* ── PROGRAMS ── */
+  .programs-section {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .programs-section .section-title { color: var(--white); }
+  .programs-grid {
+    max-width: 1100px; margin: 3rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px;
+    background: rgba(201,168,76,0.15);
+    border: 1.5px solid rgba(201,168,76,0.2);
+  }
+  .prog-card {
+    background: rgba(13,27,62,0.95);
+    padding: 2.5rem 2rem;
+    transition: background .25s;
+    cursor: default;
+  }
+  .prog-card:hover { background: rgba(201,168,76,0.07); }
+  .prog-icon {
+    font-size: 2rem; margin-bottom: 1rem; display: block;
+  }
+  .prog-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--gold-light);
+    margin-bottom: .6rem;
+  }
+  .prog-card p {
+    font-size: .95rem; color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+  }
+
+  /* ── FACILITIES ── */
+  .facilities-section { background: var(--cream); }
+  .fac-grid {
+    max-width: 1100px; margin: 3rem auto 0;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .fac-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.5rem;
+    border-left: 3px solid var(--gold);
+    background: var(--white);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .fac-item:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+  .fac-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .fac-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; margin-bottom: .3rem;
+  }
+  .fac-item p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── NOTICE BOARD ── */
+  .notice-section {
+    background: linear-gradient(135deg, #0d1b3e 0%, #1a2f5e 100%);
+    color: var(--white);
+  }
+  .notice-section .section-title { color: var(--white); }
+  .notice-inner {
+    max-width: 900px; margin: 3rem auto 0;
+  }
+  .notice-item {
+    display: flex; align-items: flex-start; gap: 1.5rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    animation: fadeUp .6s ease both;
+  }
+  .notice-date {
+    flex-shrink: 0;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: .75rem;
+    letter-spacing: .1em;
+    padding: .3rem .6rem;
+    text-align: center;
+    min-width: 56px;
+  }
+  .notice-tag {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: .7rem;
+    letter-spacing: .1em;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    padding: .15rem .5rem;
+    margin-bottom: .3rem;
+  }
+  .notice-item h4 { font-size: 1rem; color: var(--white); }
+  .notice-item p { font-size: .88rem; color: rgba(255,255,255,0.55); margin-top: .2rem; }
+
+  /* ── PRINCIPAL ── */
+  .principal-section { background: var(--white); }
+  .principal-inner {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: auto 1fr; gap: 3.5rem;
+    align-items: center;
+  }
+  .principal-photo {
+    width: 180px; height: 220px; object-fit: cover;
+    border: 4px solid var(--gold);
+    flex-shrink: 0;
+  }
+  .principal-photo-placeholder {
+    width: 180px; height: 220px;
+    background: linear-gradient(135deg, var(--navy), #1a3060);
+    border: 4px solid var(--gold);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: var(--gold); font-size: 3.5rem;
+    flex-shrink: 0;
+  }
+  blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--navy);
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  blockquote::before {
+    content: '"';
+    position: absolute; left: 0; top: -.3rem;
+    font-size: 3rem; color: var(--gold); line-height: 1;
+  }
+  .principal-name {
+    margin-top: 1.2rem;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: .1em; font-size: 1.1rem;
+    color: var(--navy);
+  }
+  .principal-title { font-size: .9rem; color: var(--muted); }
+
+  /* ── GALLERY ── */
+  .gallery-section { background: var(--cream); }
+  .gallery-grid {
+    max-width: 1100px; margin: 3rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 180px 180px;
+    gap: .8rem;
+  }
+  .gal-item {
+    overflow: hidden; position: relative;
+    background: var(--navy);
+  }
+  .gal-item:first-child { grid-column: span 2; grid-row: span 2; }
+  .gal-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .4s ease, opacity .4s;
+    opacity: .88;
+  }
+  .gal-item:hover img { transform: scale(1.06); opacity: 1; }
+  .gal-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(13,27,62,0.85));
+    padding: 1rem .8rem .6rem;
+    font-size: .78rem;
+    letter-spacing: .07em;
+    color: var(--gold-light);
+    font-family: 'Bebas Neue', sans-serif;
+    transform: translateY(100%);
+    transition: transform .3s;
+  }
+  .gal-item:hover .gal-caption { transform: translateY(0); }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--navy);
+  }
+  .contact-inner {
+    max-width: 1000px; margin: 3rem auto 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+  }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--gold-light);
+    margin-bottom: 1.5rem;
+  }
+  .contact-row {
+    display: flex; gap: 1rem; margin-bottom: 1.2rem;
+  }
+  .contact-row .ci {
+    font-size: 1.2rem; color: var(--gold); flex-shrink: 0; margin-top: .2rem;
+  }
+  .contact-row h5 {
+    font-size: .75rem; text-transform: uppercase; letter-spacing: .12em;
+    color: rgba(255,255,255,0.45); margin-bottom: .2rem;
+  }
+  .contact-row p { color: rgba(255,255,255,0.8); font-size: .98rem; line-height: 1.5; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--gold-light); margin-bottom: .5rem;
+  }
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form select {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: .75rem 1rem;
+    color: var(--white);
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    width: 100%;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--gold); }
+  .contact-form textarea { min-height: 100px; resize: vertical; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #070e1f;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: .88rem;
+  }
+  footer strong { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .fac-grid { grid-template-columns: 1fr; }
+    .principal-inner { grid-template-columns: 1fr; text-align: center; }
+    .principal-photo-placeholder { margin: 0 auto; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gal-item:first-child { grid-column: span 2; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-emblem">HRA</div>
+    <div class="nav-title">HRA Mantesari<br>Inter College</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#notices">Notices</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-badge">Estd. · Pitpur, Sitapur · U.P. Board Affiliated</div>
+  <h1>Shaping Minds,<br><span>Building Futures</span></h1>
+  <p class="hero-sub">HRA Mantesari Inter College — A centre of excellence in education<br>serving Pitpur, Sitapur and surrounding communities.</p>
+  <div class="hero-btns">
+    <a href="#programs" class="btn-gold">Explore Programs</a>
+    <a href="#contact" class="btn-outline">Admission Enquiry</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span>25+</span><span>Years of Excellence</span>
+    </div>
+    <div class="hero-stat">
+      <span>1200+</span><span>Students Enrolled</span>
+    </div>
+    <div class="hero-stat">
+      <span>60+</span><span>Dedicated Staff</span>
+    </div>
+    <div class="hero-stat">
+      <span>95%</span><span>Board Pass Rate</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Admissions Open 2025–26</span>
+    <span>Annual Sports Day – 15 January</span>
+    <span>Class 10 & 12 Result Declared</span>
+    <span>New Computer Lab Inaugurated</span>
+    <span>Science Exhibition – 20 February</span>
+    <span>Scholarship Forms Available</span>
+    <span>Admissions Open 2025–26</span>
+    <span>Annual Sports Day – 15 January</span>
+    <span>Class 10 & 12 Result Declared</span>
+    <span>New Computer Lab Inaugurated</span>
+    <span>Science Exhibition – 20 February</span>
+    <span>Scholarship Forms Available</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--cream);">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img class="about-img"
+        src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?w=800&q=80"
+        alt="School building"
+        onerror="this.style.background='#1a2f5e';this.style.minHeight='300px'">
+      <div class="about-accent"></div>
+      <div class="about-accent-gold"></div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">A Legacy of<br>Academic Excellence</h2>
+      <p>HRA Mantesari Inter College has stood as a beacon of quality education in the Pitpur region of Sitapur district for over two decades. Affiliated with the Uttar Pradesh Madhyamik Shiksha Parishad (UPMSP), we offer a nurturing environment where students grow intellectually, morally, and physically.</p>
+      <p>Our dedicated faculty, modern infrastructure, and time-tested pedagogy ensure that every student reaches their fullest potential, whether they aspire to pursue higher education or professional careers.</p>
+      <ul class="values-list">
+        <li>U.P. Board Affiliated (Class VI – XII)</li>
+        <li>Experienced & qualified teaching faculty</li>
+        <li>Science, Commerce & Arts streams available</li>
+        <li>Strong emphasis on co-curricular activities</li>
+        <li>Safe, inclusive and disciplined campus</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs" class="programs-section">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Academics</div>
+    <h2 class="section-title">Programs & Streams</h2>
+    <div class="programs-grid">
+      <div class="prog-card">
+        <span class="prog-icon">📚</span>
+        <h3>Junior School (VI–VIII)</h3>
+        <p>A strong foundational curriculum covering languages, mathematics, science and social studies with activity-based learning methods.</p>
+      </div>
+      <div class="prog-card">
+        <span class="prog-icon">🔬</span>
+        <h3>High School (IX–X)</h3>
+        <p>U.P. Board class 10 curriculum with focused preparation for board examinations, lab work and project-based assessment.</p>
+      </div>
+      <div class="prog-card">
+        <span class="prog-icon">⚗️</span>
+        <h3>Science Stream (XI–XII)</h3>
+        <p>Physics, Chemistry, Biology & Mathematics. Designed for students targeting medical, engineering and research careers.</p>
+      </div>
+      <div class="prog-card">
+        <span class="prog-icon">📈</span>
+        <h3>Commerce Stream (XI–XII)</h3>
+        <p>Accountancy, Economics, Business Studies and Mathematics for future entrepreneurs, bankers and commerce professionals.</p>
+      </div>
+      <div class="prog-card">
+        <span class="prog-icon">🎨</span>
+        <h3>Arts Stream (XI–XII)</h3>
+        <p>History, Geography, Civics, Hindi Literature, and optional vocational subjects for students in humanities and civil services.</p>
+      </div>
+      <div class="prog-card">
+        <span class="prog-icon">💻</span>
+        <h3>Computer Education</h3>
+        <p>Basic computing, MS Office, internet skills and introductory programming offered across classes as a supplementary subject.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities" class="facilities-section">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Campus Life</div>
+    <h2 class="section-title">World-Class Facilities</h2>
+    <div class="fac-grid">
+      <div class="fac-item">
+        <div class="fac-icon">🔬</div>
+        <div>
+          <h4>Science Laboratories</h4>
+          <p>Well-equipped Physics, Chemistry and Biology labs for hands-on experimentation and practical learning.</p>
+        </div>
+      </div>
+      <div class="fac-item">
+        <div class="fac-icon">💻</div>
+        <div>
+          <h4>Computer Lab</h4>
+          <p>Modern computer laboratory with high-speed internet, supporting digital literacy for all students.</p>
+        </div>
+      </div>
+      <div class="fac-item">
+        <div class="fac-icon">📖</div>
+        <div>
+          <h4>Library & Reading Room</h4>
+          <p>A rich collection of books, periodicals, and reference materials for academic and leisure reading.</p>
+        </div>
+      </div>
+      <div class="fac-item">
+        <div class="fac-icon">🏃</div>
+        <div>
+          <h4>Sports Ground</h4>
+          <p>A large playground supporting cricket, football, kabaddi, athletics and annual sports competitions.</p>
+        </div>
+      </div>
+      <div class="fac-item">
+        <div class="fac-icon">🎭</div>
+        <div>
+          <h4>Auditorium & Hall</h4>
+          <p>Spacious hall for assemblies, cultural events, debates and annual functions throughout the year.</p>
+        </div>
+      </div>
+      <div class="fac-item">
+        <div class="fac-icon">🚌</div>
+        <div>
+          <h4>Transport Facility</h4>
+          <p>Safe and reliable school transport connecting Pitpur with nearby villages and localities in Sitapur.</p>
+        </div>
+      </div>
+      <div class="fac-item">
+        <div class="fac-icon">🍱</div>
+        <div>
+          <h4>Mid-Day Meal</h4>
+          <p>Government-approved nutritious mid-day meals provided to eligible students under the national scheme.</p>
+        </div>
+      </div>
+      <div class="fac-item">
+        <div class="fac-icon">🏥</div>
+        <div>
+          <h4>Health & Sanitation</h4>
+          <p>Clean drinking water, separate washrooms and periodic health check-up camps for student wellbeing.</p>
+        </div>
+      </div>
+      <div class="fac-item">
+        <div class="fac-icon">🛡️</div>
+        <div>
+          <h4>Safe Campus</h4>
+          <p>CCTV-monitored, walled campus with disciplined environment and dedicated security personnel on duty.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICE BOARD -->
+<section id="notices" class="notice-section">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="section-label" style="color:var(--gold);">Latest Updates</div>
+    <h2 class="section-title">Notice Board</h2>
+    <div class="notice-inner">
+
+      <div class="notice-item">
+        <div class="notice-date">JAN<br>15</div>
+        <div>
+          <div class="notice-tag">Events</div>
+          <h4>Annual Sports Day 2025</h4>
+          <p>All students are requested to participate in the Annual Sports Day. Parents and guardians are cordially invited.</p>
+        </div>
+      </div>
+
+      <div class="notice-item">
+        <div class="notice-date">JAN<br>10</div>
+        <div>
+          <div class="notice-tag">Admission</div>
+          <h4>New Session Admissions Open (2025–26)</h4>
+          <p>Admissions open for Classes VI to XI. Contact the office with required documents. Limited seats available.</p>
+        </div>
+      </div>
+
+      <div class="notice-item">
+        <div class="notice-date">DEC<br>28</div>
+        <div>
+          <div class="notice-tag">Examination</div>
+          <h4>Half-Yearly Exam Date Sheet Released</h4>
+          <p>Half-yearly examination schedule for classes VI–XII has been published. Please collect from the school office.</p>
+        </div>
+      </div>
+
+      <div class="notice-item">
+        <div class="notice-date">DEC<br>20</div>
+        <div>
+          <div class="notice-tag">Scholarship</div>
+          <h4>UP Scholarship Registration Deadline</h4>
+          <p>Students eligible for State Scholarship must register online before the deadline. Visit school office for guidance.</p>
+        </div>
+      </div>
+
+      <div class="notice-item">
+        <div class="notice-date">FEB<br>20</div>
+        <div>
+          <div class="notice-tag">Events</div>
+          <h4>Science Exhibition & Fair</h4>
+          <p>Annual science exhibition open to classes VIII–XII. Submissions and project proposals due by February 10.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPAL'S MESSAGE -->
+<section class="principal-section">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="section-label">Leadership</div>
+    <h2 class="section-title" style="margin-bottom:2.5rem;">Principal's Message</h2>
+    <div class="principal-inner">
+      <div class="principal-photo-placeholder">🎓</div>
+      <div>
+        <blockquote>
+          Education is not merely the accumulation of knowledge — it is the lighting of a flame. At HRA Mantesari Inter College, we believe every child carries immense potential. Our mission is to provide the guidance, environment, and values that allow that potential to flourish into lifelong success and character.
+        </blockquote>
+        <div class="principal-name">— Dr. / Shri [Principal's Name]</div>
+        <div class="principal-title">Principal, HRA Mantesari Inter College, Pitpur</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Campus</div>
+    <h2 class="section-title">Life at HRA Mantesari</h2>
+    <div class="gallery-grid">
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=800&q=80" alt="Classroom">
+        <div class="gal-caption">Modern Classrooms</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=400&q=80" alt="Science Lab">
+        <div class="gal-caption">Science Lab</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=400&q=80" alt="Sports Ground">
+        <div class="gal-caption">Sports Ground</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&q=80" alt="Library">
+        <div class="gal-caption">Library</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80" alt="Annual Function">
+        <div class="gal-caption">Annual Function</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div style="max-width:1000px;margin:0 auto;">
+    <div class="section-label" style="color:var(--gold);">Get in Touch</div>
+    <h2 class="section-title" style="color:var(--white);">Contact & Admissions</h2>
+    <div class="contact-inner">
+      <div class="contact-info">
+        <h3>School Information</h3>
+        <div class="contact-row">
+          <div class="ci">📍</div>
+          <div>
+            <h5>Address</h5>
+            <p>HRA Mantesari Inter College<br>Pitpur, Sitapur<br>Uttar Pradesh – 261001</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="ci">📞</div>
+          <div>
+            <h5>Phone</h5>
+            <p>+91 XXXXX XXXXX<br>+91 XXXXX XXXXX</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="ci">✉️</div>
+          <div>
+            <h5>Email</h5>
+            <p>info@hramantesari.edu.in</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="ci">🕐</div>
+          <div>
+            <h5>Office Hours</h5>
+            <p>Monday – Saturday<br>8:00 AM – 3:30 PM</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="ci">🏫</div>
+          <div>
+            <h5>Affiliation</h5>
+            <p>U.P. Madhyamik Shiksha Parishad<br>Allahabad (UPMSP)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Admission Enquiry</h3>
+        <input type="text" placeholder="Student's Full Name">
+        <input type="text" placeholder="Parent / Guardian Name">
+        <input type="tel" placeholder="Mobile Number">
+        <select style="background:rgba(255,255,255,0.06);border:1px solid rgba(201,168,76,0.25);padding:.75rem 1rem;color:rgba(255,255,255,0.7);font-family:'Crimson Pro',serif;font-size:1rem;width:100%;outline:none;">
+          <option value="" disabled selected>Select Class for Admission</option>
+          <option>Class VI</option>
+          <option>Class VII</option>
+          <option>Class VIII</option>
+          <option>Class IX</option>
+          <option>Class X</option>
+          <option>Class XI – Science</option>
+          <option>Class XI – Commerce</option>
+          <option>Class XI – Arts</option>
+        </select>
+        <textarea placeholder="Any questions or message for the school office..."></textarea>
+        <button class="btn-gold" onclick="alert('Thank you! We will contact you shortly.')">Submit Enquiry</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>HRA Mantesari Inter College</strong> · Pitpur, Sitapur, Uttar Pradesh</p>
+  <p style="margin-top:.4rem;">U.P. Board Affiliated · Nurturing Excellence Since Establishment</p>
+  <p style="margin-top:.8rem;font-size:.78rem;">© 2025 HRA Mantesari Inter College. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
